@@ -1,9 +1,9 @@
-import  Nav  from "./components/nav";
-function App(){
+import Landing from "./components/Landing";
+
+function App() {
   return (
-<>
-<Nav />
-</>
-  )
+    <Landing />
+  );
 }
+
 export default App;

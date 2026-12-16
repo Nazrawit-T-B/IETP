@@ -11,7 +11,7 @@ function Nav() {
         </div>
         <div>
           <Button className="rounded-full">Live Telemetry</Button>
-          <Button variant='secondary' className="rounded-full ">Reports & Triage</Button>
+          <Button className="rounded-full ">Reports & Triage</Button>
         </div>
       </nav>
     </>
