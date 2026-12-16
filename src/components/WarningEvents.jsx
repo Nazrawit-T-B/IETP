@@ -15,7 +15,7 @@ const statusStyles = {
 
 function WarningEvents() {
   return (
-    <Card className="border border-border">
+    <Card >
       <CardContent className="px-4">
         <header className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">

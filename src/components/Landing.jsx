@@ -1,15 +1,10 @@
-const navItems = [
-  "Overview",
-  "Live Telemetry",
-  "Incident Triage",
-  "Specs & Thresholds",
-];
+import { Link, NavLink } from "react-router";
 
-const hardwareItems = [
-  { name: "ACS712-5A", pin: "GPIO34" },
-  { name: "10 kΩ NTC", pin: "GPIO35" },
-  { name: "16×2 I²C LCD", pin: "GPIO21/22" },
-  { name: "Alert LEDs", pin: "GPIO26/27" },
+const navItems = [
+  { label: "Overview", to: "/" },
+  { label: "Live Telemetry", to: "/telemetry" },
+  { label: "Incident Triage", to: "/reports" },
+  { label: "Specs & Thresholds", to: "/specs" },
 ];
 
 const processSteps = [
@@ -115,20 +110,17 @@ export default function Landing() {
               Menu
             </p>
             <ul className="mt-1 font-sans  leading-[20px]">
-              {navItems.map((item, index) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    aria-current={index === 0 ? "page" : undefined}
-                    className={`transition-colors hover:text-[#151C27] ${
-                      index === 0 ? "text-[#151C27]" : "text-[#585F6B]"
-                    }`}
+              {navItems.map(({ label, to }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    className="landing-menu-link inline-flex items-center gap-2 rounded-sm py-0.5"
                   >
-                    {index === 0 && (
-                      <span className="mr-2 text-[#EF332A]">—</span>
-                    )}
-                    {item}
-                  </a>
+                    <span aria-hidden="true" className="landing-menu-marker">
+                      —
+                    </span>
+                    <span>{label}</span>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -153,12 +145,12 @@ export default function Landing() {
                 99.4% HTTP JSON sync
               </p>
             </div>
-            <a
-              href="#"
+            <Link
+              to="/telemetry"
               className="inline-flex items-center rounded-full bg-[#BC000A] px-3 py-1 font-sans  font-medium text-white transition-colors hover:bg-[#8F0008]"
             >
               Launch Telemetry
-            </a>
+            </Link>
           </div>
         </header>
 {/**
@@ -186,15 +178,15 @@ export default function Landing() {
             </h1>
 
             <div className="mt-14 flex flex-wrap items-center gap-x-5 gap-y-3 font-sans ">
-              <a
-                href="#"
+              <Link
+                to="/telemetry"
                 className="inline-flex items-center gap-2 font-medium text-[#BC000A] hover:text-[#8F0008]"
               >
                 Open Live Dashboard <span aria-hidden="true">→</span>
-              </a>
-              <a href="#" className="text-[#585F6B] hover:text-[#151C27]">
+              </Link>
+              <Link to="/reports" className="text-[#585F6B] hover:text-[#151C27]">
                 View Incident Triage
-              </a>
+              </Link>
             </div>
           </section>
 {/**

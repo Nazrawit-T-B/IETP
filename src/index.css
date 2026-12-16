@@ -412,3 +412,40 @@
     @apply font-sans;
   }
 }
+
+.landing-menu-link {
+  color: #585f6b;
+  transition: color 150ms ease;
+}
+
+.landing-menu-link[aria-current="page"] {
+  color: #151c27;
+}
+
+.landing-menu-link:hover,
+.landing-menu-link:focus-visible {
+  color: #bc000a;
+}
+
+.landing-menu-link:focus-visible {
+  outline: 2px solid #bc000a;
+  outline-offset: 2px;
+}
+
+.landing-menu-marker {
+  width: 0.75rem;
+  flex: none;
+  color: #ef332a;
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.landing-menu-link[aria-current="page"] .landing-menu-marker,
+.landing-menu-link:hover .landing-menu-marker,
+.landing-menu-link:focus-visible .landing-menu-marker {
+  opacity: 1;
+  transform: translateX(0);
+}

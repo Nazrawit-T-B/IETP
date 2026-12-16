@@ -11,7 +11,7 @@ const equipmentReadings = [
 
 function TestbenchHeader() {
   return (
-    <Card className=" border border-border ">
+    <Card >
       <CardContent className="flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 whitespace-nowrap">
         
