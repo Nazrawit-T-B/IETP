@@ -15,7 +15,7 @@ const temperature = 27.1;
 
 function LoadCapacity() {
   return (
-    <Card className="h-full min-h-[218px] rounded-md bg-white shadow-sm ring-0">
+    <Card className="h-full min-h-[218px]  bg-white ">
       <CardContent className="flex h-full flex-col px-5 text-[#151c27]">
         <header className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -26,12 +26,12 @@ function LoadCapacity() {
           </div>
           <p className="text-sm font-medium">{ratedCurrent.toFixed(1)} A</p>
         </header>
-        <p className="mt-1 text-[9px] text-[#585f6b]">
+        <p className="mt-1  text-[#585f6b]">
           {capacity}% of {ratedCurrent.toFixed(1)} A rated
         </p>
 
         <div className="grid flex-1 grid-cols-2 items-center gap-2">
-          <div className="space-y-1 text-[10px]">
+          <div className="space-y-1 ">
             <p>
               <span className="font-semibold">{loadCurrent.toFixed(2)} A</span>{" "}
               <span className="text-[#585f6b]">Load current</span>
@@ -78,7 +78,7 @@ function LoadCapacity() {
           </div>
         </div>
 
-        <footer className="flex items-center justify-between gap-2 pt-1 text-[9px]">
+        <footer className="flex items-center justify-between gap-2 pt-1">
           <span className="text-[#585f6b]">
             What to do: Reduce the load immediately.
           </span>
