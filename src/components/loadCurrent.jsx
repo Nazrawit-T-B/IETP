@@ -1,146 +1,89 @@
-import { Card, CardContent } from "./ui/card";
-import { ChartContainer } from "./ui/chart";
+import { Zap } from "lucide-react";
 import {
   PolarAngleAxis,
   PolarRadiusAxis,
   RadialBar,
   RadialBarChart,
 } from "recharts";
-import { useState, useEffect } from "react";
-const MAX_CURRENT_AMPS = 4.2;
+import { Card, CardContent } from "./ui/card";
+import { ChartContainer } from "./ui/chart";
 
-function GaugeChart({
-  label,
-  value,
-  color,
-  startAngle,
-  endAngle,
-  semiCircular = false,
-  maxValue = MAX_CURRENT_AMPS,
-  showScaleTicks = false,
-}) {
-  const percentage = value === null ? 0 : (value / maxValue) * 100;
-
-  return (
-    <ChartContainer
-      config={{ value: { label, color } }}
-      className={
-        semiCircular ? "aspect-auto h-16 w-20" : "aspect-square h-24 w-24"
-      }
-      initialDimension={
-        semiCircular ? { width: 80, height: 64 } : { width: 96, height: 96 }
-      }
-    >
-      <RadialBarChart
-        data={[{ value: percentage }]}
-        startAngle={startAngle}
-        endAngle={endAngle}
-        innerRadius="72%"
-        outerRadius="100%"
-      >
-        <PolarAngleAxis
-          type="number"
-          domain={[0, 100]}
-          ticks={showScaleTicks ? [0, 58, 100] : undefined}
-          tick={
-            showScaleTicks
-              ? { fontSize: 9, fill: "var(--muted-foreground)" }
-              : false
-          }
-          tickLine={false}
-          axisLine={false}
-        />
-        <PolarRadiusAxis tick={false} axisLine={false} tickLine={false} />
-        <RadialBar
-          dataKey="value"
-          background
-          cornerRadius={10}
-          fill="var(--color-value)"
-        />
-      </RadialBarChart>
-    </ChartContainer>
-  );
-}
+const current = 2.87;
+const ratedCurrent = 3;
+const loadPercentage = Math.round((current / ratedCurrent) * 100);
 
 function LoadC() {
-  const [margin, setMargin] = useState(0.42);
-  const [loadcurrent, setloadCurrent] = useState(3);
-  const [base, setbase] = useState(1.75);
-
   return (
-    <Card
-      size="default"
-      className="w-full max-w-none"
-    >
-      <CardContent className="space-y-3 text-black">
-        <div className="flex items-center justify-between gap-2">
-          <h1>Load Current</h1>
-          <h1 className="font-semibold">{loadcurrent}A</h1>
-        </div>
-        <p className="font-light text-accent-foreground">AJBFS-FEI378</p>
-        <div className="flex items-center justify-between gap-1">
-          <div className="flex flex-col items-center">
-            <div className="relative">
-              <GaugeChart
-                label="Load Current"
-                value={loadcurrent}
-                color="var(--primary)"
+    <Card className="h-full min-h-[218px] rounded-md bg-white shadow-sm ring-0">
+      <CardContent className="flex h-full flex-col px-5 text-[#151c27]">
+        <header className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="grid size-5 place-items-center rounded bg-[#e6ecfb] text-[#263142]">
+              <Zap size={12} aria-hidden="true" />
+            </span>
+            <h2 className="text-sm font-semibold">Load Current</h2>
+          </div>
+          <p className="text-sm font-medium">{ratedCurrent.toFixed(1)} A rated</p>
+        </header>
+        <p className="mt-1 text-[9px] text-[#585f6b]">
+          ESP32 DevKit V1 · 192.168.1.101
+        </p>
+
+        <div className="flex flex-1 items-center justify-between gap-3">
+          <div className="space-y-1 text-[10px]">
+            <p>
+              <span className="font-semibold">{loadPercentage}%</span>{" "}
+              <span className="text-[#585f6b]">loading</span>
+            </p>
+            <p>
+              <span className="font-semibold">27.1 °C</span>{" "}
+              <span className="text-[#585f6b]">temp</span>
+            </p>
+            <p className="flex items-center gap-1 text-[#c9000b]">
+              <span className="size-1.5 rounded-full bg-[#c9000b]" />
+              ON WI-FI
+            </p>
+          </div>
+
+          <div className="relative size-32 shrink-0">
+            <ChartContainer
+              config={{ current: { label: "Load current", color: "#ef332a" } }}
+              className="h-full w-full"
+              initialDimension={{ width: 128, height: 128 }}
+            >
+              <RadialBarChart
+                data={[{ current: loadPercentage }]}
                 startAngle={225}
                 endAngle={-45}
-              />
-              <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold">
-                {loadcurrent}A
+                innerRadius="76%"
+                outerRadius="100%"
+              >
+                <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                <PolarRadiusAxis tick={false} axisLine={false} tickLine={false} />
+                <RadialBar
+                  dataKey="current"
+                  background={{ fill: "#dce3f2" }}
+                  cornerRadius={10}
+                  fill="var(--color-current)"
+                  isAnimationActive={false}
+                />
+              </RadialBarChart>
+            </ChartContainer>
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <span className="text-2xl font-light tracking-tight">
+                {current.toFixed(2)}
+                <span className="ml-0.5 text-[9px]">A</span>
               </span>
             </div>
-            <span className="text-xs">Load Current</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <GaugeChart
-              label="Base"
-              value={base}
-              color="var(--secondary)"
-              startAngle={225}
-              endAngle={-45}
-        
-            />
-            <span className="text-xs font-medium">Base</span>
-            <span className="text-xs">{base}A</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <GaugeChart
-              label="Margin"
-              value={margin}
-              color="var(--tertiary)"
-              startAngle={180}
-              endAngle={0}
-              
-            />
-            <span className="text-xs font-medium">Margin</span>
-            <span className="text-xs">
-              {margin === null ? "—" : `${margin}A`}
-            </span>
           </div>
         </div>
-        <p className="text-center text-xs text-muted-foreground">
-          Gauge scale: 0–{MAX_CURRENT_AMPS}A
-        </p>
-        <div className="flex flex-col items-center border-t pt-3">
-          <span className="text-xs font-medium">Current</span>
-          <div className="relative">
-            <GaugeChart
-              label="Current"
-              value={58}
-              maxValue={100}
-              color="var(--status-accent)"
-              startAngle={225}
-              endAngle={-45}
-              showScaleTicks
-            />
-            <span className="absolute inset-0 flex items-center justify-center text-sm font-medium">
-              2.58 A
-            </span>
-          </div>
-        </div>
+
+        <footer className="flex items-center justify-between gap-2 pt-1 text-[9px]">
+          <span className="font-medium text-[#c9000b]">STATUS: OVERLOAD!</span>
+          <span className="text-right text-[#585f6b]">
+            Reduce the load immediately.
+          </span>
+        </footer>
       </CardContent>
     </Card>
   );
