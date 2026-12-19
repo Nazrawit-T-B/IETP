@@ -26,7 +26,7 @@ function SpecsThresholds() {
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="rounded-lg border border-border shadow-sm">
+        <Card >
           <CardContent className="px-5 text-foreground">
             <div className="mb-4 flex items-center gap-2">
               <Cpu size={16} className="text-primary" />
@@ -55,7 +55,7 @@ function SpecsThresholds() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-lg border border-border shadow-sm">
+        <Card >
           <CardContent className="px-5 text-foreground">
             <div className="mb-4 flex items-center gap-2">
               <Gauge size={16} className="text-primary" />
@@ -76,7 +76,7 @@ function SpecsThresholds() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-lg border border-border shadow-sm lg:col-span-2">
+        <Card className="lg:col-span-2">
           <CardContent className="flex items-start gap-3 px-5 text-foreground">
             <Thermometer size={16} className="mt-0.5 shrink-0 text-primary" />
             <div>

@@ -5,15 +5,11 @@ import {
   RadialBar,
   RadialBarChart,
 } from "recharts";
-import { Card, CardContent } from "./ui/card";
-import { ChartContainer } from "./ui/chart";
-
-const capacity = 96;
-const ratedCurrent = 3;
-const loadCurrent = 2.87;
-const temperature = 27.1;
-
-function LoadCapacity() {
+import { Card, CardContent } from "../ui/card";
+import { ChartContainer } from "../ui/chart";
+import {useState} from "react";
+function LoadCapacity({ telemetry }) {
+  const[]=useState();
   return (
     <Card className="h-full min-h-[218px]  bg-white ">
       <CardContent className="flex h-full flex-col px-5 text-[#151c27]">
@@ -22,26 +18,35 @@ function LoadCapacity() {
             <span className="grid size-5 place-items-center rounded bg-[#e6ecfb] text-[#263142]">
               <Gauge size={12} aria-hidden="true" />
             </span>
-            <h2 className="text-sm font-semibold">Loading</h2>
+            <h1>Loading</h1>
           </div>
-          <p className="text-sm font-medium">{ratedCurrent.toFixed(1)} A</p>
+          <p className="text-sm font-medium">
+            {telemetry.ratedCurrent.toFixed(1)} A
+          </p>
         </header>
         <p className="mt-1  text-[#585f6b]">
-          {capacity}% of {ratedCurrent.toFixed(1)} A rated
+          {telemetry.loadPercentage}% of {telemetry.ratedCurrent.toFixed(1)} A
+          rated
         </p>
 
         <div className="grid flex-1 grid-cols-2 items-center gap-2">
           <div className="space-y-1 ">
             <p>
-              <span className="font-semibold">{loadCurrent.toFixed(2)} A</span>{" "}
+              <span className="font-semibold">
+                {telemetry.current.toFixed(2)} A
+              </span>{" "}
               <span className="text-[#585f6b]">Load current</span>
             </p>
             <p>
-              <span className="font-semibold">{temperature.toFixed(1)} °C</span>{" "}
+              <span className="font-semibold">
+                {telemetry.temperature.toFixed(1)} °C
+              </span>{" "}
               <span className="text-[#585f6b]">Temperature</span>
             </p>
             <p>
-              <span className="font-medium text-[#c9000b]">OVERLOAD!</span>{" "}
+              <span className="font-medium text-[#c9000b]">
+                {telemetry.loadStatus}!
+              </span>{" "}
               <span className="text-[#585f6b]">Status</span>
             </p>
           </div>
@@ -53,7 +58,7 @@ function LoadCapacity() {
               initialDimension={{ width: 220, height: 128 }}
             >
               <RadialBarChart
-                data={[{ capacity }]}
+                data={[{ capacity: telemetry.loadPercentage }]}
                 startAngle={180}
                 endAngle={0}
                 innerRadius="76%"
@@ -71,7 +76,9 @@ function LoadCapacity() {
               </RadialBarChart>
             </ChartContainer>
             <div className="pointer-events-none absolute inset-x-0 bottom-5 flex items-baseline justify-center gap-1">
-              <span className="text-2xl font-light">{capacity}</span>
+              <span className="text-2xl font-light">
+                {telemetry.loadPercentage}
+              </span>
               <span className="text-[9px] text-[#585f6b]">% load</span>
             </div>
             <span className="absolute bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full border-2 border-[#ef332a] bg-white" />
@@ -80,10 +87,10 @@ function LoadCapacity() {
 
         <footer className="flex items-center justify-between gap-2 pt-1">
           <span className="text-[#585f6b]">
-            What to do: Reduce the load immediately.
+            What to do: {telemetry.recommendedAction}
           </span>
           <span className="shrink-0 font-medium text-[#c9000b]">
-            {capacity}% of {ratedCurrent.toFixed(1)} A
+            {telemetry.loadPercentage}% of {telemetry.ratedCurrent.toFixed(1)} A
           </span>
         </footer>
       </CardContent>
