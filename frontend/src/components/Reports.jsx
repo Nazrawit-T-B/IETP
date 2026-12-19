@@ -1,8 +1,8 @@
-import DailyIncidentVolume from "./DailyIncidentVolume";
-import ImmediateEmergency from "./ImmediateEmergency";
-import IncidentTriageQueue from "./IncidentTriageQueue";
-import ResolutionRate from "./ResolutionRate";
-import TriageBreakdown from "./TriageBreakdown";
+import DailyIncidentVolume from "./Reports/DailyIncidentVolume";
+import ImmediateEmergency from "./Reports/ImmediateEmergency";
+import IncidentTriageQueue from "./Reports/IncidentTriageQueue";
+import ResolutionRate from "./Reports/ResolutionRate";
+import TriageBreakdown from "./Reports/TriageBreakdown";
 
 function Reports() {
   return (
