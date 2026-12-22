@@ -3,12 +3,16 @@ import {Pool} from 'pg';
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL
 });
-// Establishes the connection to the database and logs a message if successful
-pool.connect()
-    .then(() => {   
-        console.log('Connected to the database');
+pool.on("error", (error) => {
+    console.error("Unexpected database pool error:", error);
+});
+
+// Verify the database connection without keeping a client checked out.
+pool.query("SELECT 1")
+    .then(() => {
+        console.log("Connected to the database");
     })
-    .catch((err) => {
-        console.error('Error connecting to the database:', err);
+    .catch((error) => {
+        console.error("Database connection check failed:", error);
     });
 export default pool;

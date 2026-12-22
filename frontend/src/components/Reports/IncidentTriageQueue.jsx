@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { Card, CardContent } from "../ui/card";
 
 const initialIncidents = [
@@ -14,6 +15,7 @@ const filters = ["All Active", "Immediate Emergency", "High Priority", "Resolved
 function IncidentTriageQueue() {
   const [incidents, setIncidents] = useState(initialIncidents);
   const [filter, setFilter] = useState("All Active");
+  const navigate = useNavigate();
 
   const visibleIncidents = useMemo(
     () =>
@@ -35,6 +37,14 @@ function IncidentTriageQueue() {
           : incident,
       ),
     );
+  }
+
+  function openTelemetry(incident) {
+    const params = new URLSearchParams({
+      unit: incident.unit,
+      feeder: incident.feeder,
+    });
+    navigate(`/telemetry?${params.toString()}`);
   }
 
   return (
@@ -77,7 +87,19 @@ function IncidentTriageQueue() {
             </thead>
             <tbody>
               {visibleIncidents.map((incident) => (
-                <tr key={incident.unit} className="border-b border-slate-100 last:border-0">
+                <tr
+                  key={incident.unit}
+                  onClick={() => openTelemetry(incident)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openTelemetry(incident);
+                    }
+                  }}
+                  tabIndex={0}
+                  aria-label={`Open live telemetry for ${incident.unit}`}
+                  className="cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-800"
+                >
                   <td className="py-2 pr-3">
                     <span className="font-medium">{incident.unit}</span>
                     <span className="text-muted-foreground"> · {incident.feeder}</span>
@@ -92,9 +114,19 @@ function IncidentTriageQueue() {
                   </td>
                   <td className="py-2 pr-3 text-muted-foreground">{incident.reported}</td>
                   <td className="py-2 text-right">
+                    <Link
+                      to={`/telemetry?unit=${encodeURIComponent(incident.unit)}&feeder=${encodeURIComponent(incident.feeder)}`}
+                      className="mr-2 inline-block rounded-full bg-indigo-50 px-2.5 py-1 font-medium text-slate-700 hover:bg-indigo-100"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      Live Telemetry
+                    </Link>
                     <button
                       type="button"
-                      onClick={() => toggleResolved(incident.unit)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleResolved(incident.unit);
+                      }}
                       className={`rounded-full px-2.5 py-1  font-medium text-white ${
                         incident.resolved
                           ? "bg-slate-800 hover:bg-slate-700"
