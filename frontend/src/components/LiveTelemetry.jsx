@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import LoadC from "./Telemetry/loadCurrent";
 import LoadCapacity from "./Telemetry/LoadCapacity";
 import Temperature from "./Telemetry/Temperature";
 import TestbenchHeader from "./Telemetry/TestbenchHeader";
 import DeviceStatus from "./Telemetry/DeviceStatus";
 import WifiSignal from "./Telemetry/WifiSignal";
+import axios from 'axios';
 
 export default function LiveTelemetry() {
-  const [telemetry] = useState({
+  const [telemetry,setTelemetry] = useState({
     current: 2.87,
     ratedCurrent: 3,
     loadPercentage: 96,
@@ -24,7 +25,16 @@ export default function LiveTelemetry() {
     alertMessage: "OVERLOAD - CRITICAL: the current is above the safe limit.",
     recommendedAction: "Reduce the load immediately.",
   });
-
+  //this is gonna fetch from the backend I suppose 
+  useEffect(()=>{
+    console.log('effect')
+    axios.get('http://localhost:3001').then(
+      response => {
+        console.log('promise fulfilled')
+        //setTelemetry(response.data)
+      })
+  }, [])
+  console.log('render');
   return (
     <main className="min-h-screen px-2 py-2 sm:px-4">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 pb-5">
