@@ -10,9 +10,9 @@ import {
 
 const router = express.Router();
 
-router.get('/api/incidents/analytics/triage', getTriageAnalytics);
-router.get('/api/incidents/analytics/daily', getDailyIncidentAnalytics);
-router.get('/api/incidents/analytics/resolution', getResolutionAnalytics);
-router.get('/api/incidents/urgent', getUrgentIncidents);
-router.get('/api/incidents', getAllIncidents);
+router.get('/analytics/triage', getTriageAnalytics);
+router.get('/analytics/daily', getDailyIncidentAnalytics);
+router.get('/analytics/resolution', getResolutionAnalytics);
+router.get('/urgent', getUrgentIncidents);
+router.get('/', getAllIncidents);
 export default router;

@@ -3,10 +3,10 @@ import express from "express";
 import {
     getDevices,
     getDeviceById,
-} from "../controllers/telemetry.controller.js";
+} from "../controllers/device.controller.js";
 
 const router = express.Router();
 
-router.get("/devices/:id", getDeviceById);
-router.get("/devices", getDevices);
+router.get("/:id", getDeviceById);
+router.get("/", getDevices);
 export default router;

@@ -13,7 +13,7 @@ export const getAllIncidents = async (req, res) => {
                 d.device_name,
                 i.incident_type,
                 i.current_value,
-                i.temperature_value,
+                i.temprature_value,
                 i.urgency,
                 i.status,
                 i.created_at,
@@ -61,7 +61,7 @@ export const getUrgentIncidents = async (req, res) => {
                 d.location,
                 i.incident_type,
                 i.current_value,
-                i.temperature_value,
+                i.temprature_value,
                 i.urgency,
                 i.status,
                 i.created_at
