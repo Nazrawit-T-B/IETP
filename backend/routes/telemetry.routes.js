@@ -6,6 +6,7 @@ import {
     getLatestTelemetryByDevice,
     getTelemetryHistory,
     getTelemetryStats,
+    postTelemetry,
 } from "../controllers/telemetry.controller.js";
 
 const router = express.Router();
@@ -15,4 +16,5 @@ router.get("/latest/:deviceId", getLatestTelemetryByDevice);
 router.get("/history", getTelemetryHistory);
 router.get("/stats", getTelemetryStats);
 router.get("/devices", getDevices);
+router.post("/",postTelemetry);
 export default router;

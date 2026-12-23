@@ -8,6 +8,8 @@ import incidentRoutes from "./routes/incidents.routes.js";
 import deviceRoutes from "./routes/device.routes.js";
 const app = express();
 app.use(cors());
+app.use(express.json()); // Important!
+app.use(express.urlencoded({ extended: true }));
 
 app.use(morgan("dev"));
 app.use('/api/telemetry', telemetryRoutes);
