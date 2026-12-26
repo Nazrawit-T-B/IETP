@@ -11,13 +11,16 @@ export const getAllIncidents = async (req, res) => {
                 i.id,
                 i.device_id,
                 d.device_name,
+                d.rated_current,
+                d.location,
                 i.incident_type,
                 i.current_value,
                 i.temprature_value,
                 i.urgency,
                 i.status,
                 i.created_at,
-                i.resolved_at
+                i.resolved_at,
+                i.telemetry_id
             FROM incidents i
             JOIN devices d ON i.device_id = d.id
             WHERE

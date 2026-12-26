@@ -1,5 +1,119 @@
 
-import pool from "../config/db.js";
+import pool from "../db.js";
+
+
+// GET latest telemetry reading
+export const getLatestTelemetry = async (req, res) => {
+  try {
+    const result = await pool.query(`
+            SELECT
+                t.id,
+                d.device_name,
+                d.rated_current,
+                t.current,
+                t.temperature,
+                t.wifi_rssi,
+                ROUND(
+                    (t.current / d.rated_current) * 100,
+                    2
+                ) AS loading_percentage,
+                t.recorded_at
+            FROM telemetry t
+            JOIN devices d ON t.device_id = d.id
+            ORDER BY t.recorded_at DESC
+            LIMIT 1;
+        `);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No telemetry readings found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve telemetry",
+    });
+  }
+};
+
+// GET telemetry history
+export const getTelemetryHistory = async (req, res) => {
+  try {
+    const requestedLimit = Number(req.query.limit) || 50;
+    const limit = Math.min(Math.max(requestedLimit, 1), 500);
+
+    const result = await pool.query(
+      `
+            SELECT
+                t.id,
+                d.device_name,
+                t.current,
+                t.temperature,
+                t.wifi_rssi,
+                ROUND(
+                    (t.current / d.rated_current) * 100,
+                    2
+                ) AS loading_percentage,
+                t.recorded_at
+            FROM telemetry t
+            JOIN devices d ON t.device_id = d.id
+            ORDER BY t.recorded_at DESC
+            LIMIT $1;
+        `,
+      [limit],
+    );
+
+    res.status(200).json({
+      success: true,
+      count: result.rows.length,
+      data: result.rows,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve telemetry history",
+    });
+  }
+};
+
+// GET telemetry statistics
+export const getTelemetryStats = async (req, res) => {
+  try {
+    const result = await pool.query(`
+            SELECT
+                COUNT(*) AS total_readings,
+                ROUND(AVG(current), 2) AS average_current,
+                ROUND(MAX(current), 2) AS maximum_current,
+                ROUND(MIN(current), 2) AS minimum_current,
+                ROUND(AVG(temperature), 2) AS average_temperature,
+                ROUND(MAX(temperature), 2) AS maximum_temperature
+            FROM telemetry;
+        `);
+
+    res.status(200).json({
+      success: true,
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve telemetry statistics",
+    });
+  }
+};
 
 // POST /api/telemetry
 export const postTelemetry = async (req, res) => {
@@ -154,42 +268,126 @@ export const postTelemetry = async (req, res) => {
         client.release();
     }
 };
+export const getDevices = async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        id,
+        device_name,
+        rated_current AS "ratedCurrent",
+        location,
+        is_online AS "isOnline",
+        last_seen AS "lastSeen"
+      FROM devices
+      ORDER BY device_name;
+    `);
 
+    res.status(200).json({
+      success: true,
+      data: result.rows,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve devices",
+    });
+  }
+};
 
-// GET /api/telemetry/latest
-export const getLatestTelemetry = async (req, res) => {
-    try {
-        const query = `
-            SELECT
-                t.*,
-                d.device_name,
-                d.location
-            FROM telemetry t
-            JOIN devices d
-                ON t.device_id = d.id
-            ORDER BY t.recorded_at DESC
-            LIMIT 1
-        `;
+export const getLatestTelemetryByDevice = async (req, res) => {
+  try {
+    const { deviceId } = req.params;
 
-        const result = await pool.query(query);
+    const result = await pool.query(
+      `
+        SELECT
+          t.id,
+          t.device_id,
+          d.device_name,
+          d.rated_current,
+          d.location,
+          d.is_online,
+          t.current,
+          t.temperature,
+          t.wifi_rssi,
+          ROUND(
+            (t.current / NULLIF(d.rated_current, 0)) * 100,
+            2
+          ) AS load_percentage,
+          t.recorded_at
+        FROM telemetry t
+        JOIN devices d
+          ON t.device_id = d.id
+        WHERE t.device_id = $1
+        ORDER BY t.recorded_at DESC
+        LIMIT 1;
+      `,
+      [deviceId]
+    );
 
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                message: "No telemetry records found."
-            });
-        }
-
-        return res.status(200).json({
-            message: "Latest telemetry retrieved successfully.",
-            telemetry: result.rows[0]
-        });
-
-    } catch (error) {
-        console.error("Error retrieving latest telemetry:", error);
-
-        return res.status(500).json({
-            message: "Failed to retrieve latest telemetry.",
-            error: error.message
-        });
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No telemetry found for this device.",
+      });
     }
+
+    return res.status(200).json({
+      success: true,
+      data: result.rows[0],
+    });
+
+  } catch (error) {
+    console.error("Error retrieving device telemetry:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve device telemetry.",
+    });
+  }
+};
+export const getTelemetryById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await pool.query(`
+      SELECT
+        t.id,
+        t.device_id,
+        d.device_name,
+        d.rated_current,
+        d.location,
+        d.is_online,
+        t.current,
+        t.temperature,
+        t.wifi_rssi,
+        ROUND(
+          (t.current / NULLIF(d.rated_current, 0)) * 100,
+          2
+        ) AS load_percentage,
+        t.recorded_at
+      FROM telemetry t
+      JOIN devices d ON t.device_id = d.id
+      WHERE t.id = $1;
+    `, [id]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No telemetry found for this device.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: result.rows[0],
+    });
+
+  }catch (error) {
+    console.error("Error retrieving device telemetry:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve device telemetry.",
+    });
+  }
 };
