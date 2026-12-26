@@ -15,7 +15,7 @@ const emergencyTrend = [
 function ImmediateEmergency() {
   return (
     <Card >
-      <CardContent className="px-4 text-slate-900">
+      <CardContent className="px-4 text-card-foreground">
         <header className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">

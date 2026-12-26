@@ -4,7 +4,7 @@ export default function WifiSignal({ telemetry }) {
   const signalQualities = ["GOOD", "WEAK", "OUT OF RANGE"];
 
   return (
-    <Card className=" bg-white ">
+    <Card >
       <CardContent className="flex flex-col gap-3 px-5 py-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">

@@ -11,8 +11,8 @@ import {useState} from "react";
 function LoadCapacity({ telemetry }) {
   const[]=useState();
   return (
-    <Card className="h-full min-h-[218px]  bg-white ">
-      <CardContent className="flex h-full flex-col px-5 text-[#151c27]">
+    <Card className="h-full min-h-[218px]  ">
+      <CardContent className="flex h-full flex-col px-5 text-card-foreground">
         <header className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="grid size-5 place-items-center rounded bg-[#e6ecfb] text-[#263142]">

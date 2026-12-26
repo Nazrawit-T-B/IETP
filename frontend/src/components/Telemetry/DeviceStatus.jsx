@@ -1,11 +1,11 @@
 import { Card, CardContent } from "../ui/card";
 import { Router, ExternalLink, RotateCw } from "lucide-react";
 export default function DeviceStatus({ telemetry }) {
-  const deviceUrl = `http://${telemetry.ipAddress}/`;
+  const deviceUrl = `http://192.168.4.1/`;
 
   return (
-    <Card className="h-full min-h-[218px]  bg-white  ring-0">
-      <CardContent className="flex h-full flex-col px-5 text-[#151c27]">
+    <Card className="h-full min-h-[218px] ring-0">
+      <CardContent className="flex h-full flex-col px-5 text-card-foreground" >
         <header className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="grid size-5 place-items-center rounded bg-[#e6ecfb] text-[#263142]">
